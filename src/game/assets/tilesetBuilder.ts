@@ -38,9 +38,18 @@ export const T = {
   ROOF_GREEN: 31,     // 教学实验综合楼标志性屋顶绿色花园
   CROSSWALK_H: 32,    // 东西向白色斑马线
   CROSSWALK_V: 33,    // 南北向白色斑马线
+  CURB_N: 34,         // 路北侧立体路缘石（人行道→路牙→白边线→沥青）
+  CURB_S: 35,         // 路南侧立体路缘石
+  CURB_W: 36,         // 路西侧立体路缘石
+  CURB_E: 37,         // 路东侧立体路缘石
+  SIDEWALK_TACTILE_H: 38, // 东西向带黄色盲道砖的人行道
+  SIDEWALK_TACTILE_V: 39, // 南北向带黄色盲道砖的人行道
+  ASPHALT_MANHOLE: 40,    // 带铸铁井盖的沥青路面
+  SPEED_BUMP_H: 41,       // 东西向马路黄黑减速带（竖条）
+  SPEED_BUMP_V: 42,       // 南北向马路黄黑减速带（横条）
 } as const;
 
-const TILE_COUNT = 34;
+const TILE_COUNT = 43;
 
 function drawTileOnCtx(
   ctx: CanvasRenderingContext2D,
@@ -130,41 +139,62 @@ function buildMasterTileset(scene: Phaser.Scene) {
     px(12, 10, 1, 1, '#e09624');
   });
 
-  // 4: 南北沥青马路（带中线）
+  // 4: 南北沥青马路（细腻冷灰蓝骨料纹理 + 暖黄中心虚线）
   drawTileOnCtx(ctx, T.ASPHALT_V, (px) => {
-    px(0, 0, 16, 16, '#5c6169');
-    px(2, 3, 1, 1, '#50555c');
-    px(12, 11, 1, 1, '#686e78');
-    px(7, 2, 2, 5, '#e8e4d8');
-    px(7, 10, 2, 5, '#e8e4d8');
+    px(0, 0, 16, 16, '#3c4048');
+    // 精细低对比度沥青骨料噪点
+    px(2, 2, 1, 1, '#484d57');
+    px(12, 4, 2, 1, '#32363d');
+    px(3, 11, 2, 1, '#32363d');
+    px(13, 13, 1, 1, '#484d57');
+    px(5, 6, 1, 1, '#444952');
+    px(11, 9, 1, 1, '#343840');
+    // 暖黄双段中心虚线（带轻微磨损）
+    px(7, 1, 2, 5, '#f2c94c');
+    px(7, 9, 2, 5, '#f2c94c');
+    px(7, 3, 1, 1, '#d4ab35');
+    px(8, 12, 1, 1, '#d4ab35');
   });
 
-  // 5: 东西沥青马路
+  // 5: 东西沥青马路（细腻沥青骨料 + 暖黄中心虚线）
   drawTileOnCtx(ctx, T.ASPHALT_H, (px) => {
-    px(0, 0, 16, 16, '#5c6169');
-    px(3, 2, 1, 1, '#50555c');
-    px(11, 12, 1, 1, '#686e78');
-    px(2, 7, 5, 2, '#e8e4d8');
-    px(10, 7, 5, 2, '#e8e4d8');
+    px(0, 0, 16, 16, '#3c4048');
+    px(2, 3, 1, 1, '#484d57');
+    px(11, 2, 2, 1, '#32363d');
+    px(4, 12, 2, 1, '#32363d');
+    px(13, 11, 1, 1, '#484d57');
+    px(6, 5, 1, 1, '#444952');
+    px(9, 13, 1, 1, '#343840');
+    // 暖黄中心虚线
+    px(1, 7, 5, 2, '#f2c94c');
+    px(9, 7, 5, 2, '#f2c94c');
+    px(3, 7, 1, 1, '#d4ab35');
+    px(11, 8, 1, 1, '#d4ab35');
   });
 
-  // 6: 纯沥青路面
+  // 6: 纯沥青路面（路口/车道）
   drawTileOnCtx(ctx, T.ASPHALT_PLAIN, (px) => {
-    px(0, 0, 16, 16, '#5c6169');
-    px(4, 5, 1, 1, '#52575e');
-    px(11, 9, 1, 1, '#666c75');
-    px(8, 13, 1, 1, '#52575e');
+    px(0, 0, 16, 16, '#3c4048');
+    px(3, 4, 1, 1, '#484d57');
+    px(11, 3, 2, 1, '#32363d');
+    px(6, 10, 1, 1, '#32363d');
+    px(12, 12, 2, 1, '#484d57');
+    px(2, 13, 1, 1, '#444952');
+    px(9, 7, 1, 1, '#343840');
   });
 
-  // 7: 校园人行道方砖
+  // 7: 校园人行道 2x2 现代花岗岩方砖
   drawTileOnCtx(ctx, T.SIDEWALK, (px) => {
-    px(0, 0, 16, 16, '#d8cdb8');
-    px(0, 0, 16, 1, '#bfb39b');
-    px(0, 8, 16, 1, '#bfb39b');
-    px(7, 0, 1, 8, '#bfb39b');
-    px(15, 8, 1, 8, '#bfb39b');
-    px(3, 3, 2, 1, '#e6dcc8');
-    px(11, 11, 2, 1, '#e6dcc8');
+    px(0, 0, 16, 16, '#cfc7b8');
+    // 2x2 现代方砖缝与微高光
+    px(0, 0, 16, 1, '#b5ac9c');
+    px(0, 8, 16, 1, '#b5ac9c');
+    px(0, 0, 1, 16, '#b5ac9c');
+    px(8, 0, 1, 16, '#b5ac9c');
+    px(1, 1, 6, 1, '#ded7c8');
+    px(9, 9, 6, 1, '#ded7c8');
+    px(3, 4, 2, 1, '#c4bba9');
+    px(11, 12, 2, 1, '#c4bba9');
   });
 
   // 8: 广场高级花岗岩地砖
@@ -380,20 +410,121 @@ function buildMasterTileset(scene: Phaser.Scene) {
     px(4, 10, 8, 1, '#4c7d39');
   });
 
-  // 32: 东西向人行横道斑马线
+  // 32: 东西向人行横道斑马线（带磨损质感与停止线）
   drawTileOnCtx(ctx, T.CROSSWALK_H, (px) => {
-    px(0, 0, 16, 16, '#5c6169');
-    px(1, 2, 14, 2, '#f2efe9');
-    px(1, 7, 14, 2, '#f2efe9');
-    px(1, 12, 14, 2, '#f2efe9');
+    px(0, 0, 16, 16, '#3c4048');
+    px(2, 1, 12, 3, '#ecebe4');
+    px(2, 6, 12, 3, '#ecebe4');
+    px(2, 11, 12, 3, '#ecebe4');
+    // 轻微胎痕做旧
+    px(5, 2, 2, 1, '#cfd0cb');
+    px(9, 7, 2, 1, '#cfd0cb');
+    px(4, 12, 1, 1, '#cfd0cb');
   });
 
   // 33: 南北向人行横道斑马线
   drawTileOnCtx(ctx, T.CROSSWALK_V, (px) => {
-    px(0, 0, 16, 16, '#5c6169');
-    px(2, 1, 2, 14, '#f2efe9');
-    px(7, 1, 2, 14, '#f2efe9');
-    px(12, 1, 2, 14, '#f2efe9');
+    px(0, 0, 16, 16, '#3c4048');
+    px(1, 2, 3, 12, '#ecebe4');
+    px(6, 2, 3, 12, '#ecebe4');
+    px(11, 2, 3, 12, '#ecebe4');
+    px(2, 5, 1, 2, '#cfd0cb');
+    px(7, 9, 1, 2, '#cfd0cb');
+    px(12, 4, 1, 1, '#cfd0cb');
+  });
+
+  // 34: 路北侧立体路缘石（上人行道 + 高光 + 2px立体路牙阴影 + 白边线 + 沥青）
+  drawTileOnCtx(ctx, T.CURB_N, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(0, 0, 16, 3, '#cfc7b8');
+    px(0, 3, 16, 1, '#e8e2d5'); // 路牙顶部受光高光
+    px(0, 4, 16, 2, '#7d828a'); // 路牙垂直立面阴影
+    px(0, 6, 16, 1, '#292c33'); // 路缘排水沟暗线
+    px(0, 8, 16, 1, '#dfe3e8'); // 白色机非分界/路边线
+    px(4, 12, 2, 1, '#484d57');
+  });
+
+  // 35: 路南侧立体路缘石
+  drawTileOnCtx(ctx, T.CURB_S, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(0, 7, 16, 1, '#dfe3e8'); // 白色路边线
+    px(0, 10, 16, 1, '#292c33');
+    px(0, 11, 16, 2, '#9ba0a8'); // 路牙顶面
+    px(0, 13, 16, 3, '#cfc7b8'); // 下方人行道
+    px(10, 3, 2, 1, '#484d57');
+  });
+
+  // 36: 路西侧立体路缘石
+  drawTileOnCtx(ctx, T.CURB_W, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(0, 0, 3, 16, '#cfc7b8');
+    px(3, 0, 1, 16, '#e8e2d5');
+    px(4, 0, 2, 16, '#7d828a');
+    px(6, 0, 1, 16, '#292c33');
+    px(8, 0, 1, 16, '#dfe3e8');
+    px(12, 5, 1, 2, '#484d57');
+  });
+
+  // 37: 路东侧立体路缘石
+  drawTileOnCtx(ctx, T.CURB_E, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(7, 0, 1, 16, '#dfe3e8');
+    px(10, 0, 1, 16, '#292c33');
+    px(11, 0, 2, 16, '#9ba0a8');
+    px(13, 0, 3, 16, '#cfc7b8');
+    px(3, 10, 1, 2, '#484d57');
+  });
+
+  // 38: 东西向带黄色盲道砖的人行道（国内高校人行道标志性细节！）
+  drawTileOnCtx(ctx, T.SIDEWALK_TACTILE_H, (px) => {
+    px(0, 0, 16, 16, '#cfc7b8');
+    px(0, 0, 16, 1, '#b5ac9c');
+    px(0, 0, 1, 16, '#b5ac9c');
+    px(8, 0, 1, 16, '#b5ac9c');
+    // 居中黄色盲道条
+    px(0, 6, 16, 4, '#d9b54a');
+    px(0, 7, 16, 1, '#ebd075');
+    px(0, 9, 16, 1, '#b59233');
+  });
+
+  // 39: 南北向带黄色盲道砖的人行道
+  drawTileOnCtx(ctx, T.SIDEWALK_TACTILE_V, (px) => {
+    px(0, 0, 16, 16, '#cfc7b8');
+    px(0, 0, 16, 1, '#b5ac9c');
+    px(0, 8, 16, 1, '#b5ac9c');
+    px(0, 0, 1, 16, '#b5ac9c');
+    px(6, 0, 4, 16, '#d9b54a');
+    px(7, 0, 1, 16, '#ebd075');
+    px(9, 0, 1, 16, '#b59233');
+  });
+
+  // 40: 带圆形铸铁井盖的沥青路面
+  drawTileOnCtx(ctx, T.ASPHALT_MANHOLE, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(5, 4, 6, 8, '#282b30');
+    px(4, 5, 8, 6, '#282b30');
+    px(5, 5, 6, 6, '#525761');
+    px(6, 6, 4, 1, '#3a3e47');
+    px(6, 9, 4, 1, '#3a3e47');
+    px(7, 5, 2, 6, '#3a3e47');
+  });
+
+  // 41: 东西向马路黄黑相间减速带
+  drawTileOnCtx(ctx, T.SPEED_BUMP_H, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(6, 0, 4, 16, '#23262b');
+    px(7, 1, 2, 3, '#f2c94c');
+    px(7, 6, 2, 4, '#f2c94c');
+    px(7, 12, 2, 3, '#f2c94c');
+  });
+
+  // 42: 南北向马路黄黑相间减速带
+  drawTileOnCtx(ctx, T.SPEED_BUMP_V, (px) => {
+    px(0, 0, 16, 16, '#3c4048');
+    px(0, 6, 16, 4, '#23262b');
+    px(1, 7, 3, 2, '#f2c94c');
+    px(6, 7, 4, 2, '#f2c94c');
+    px(12, 7, 3, 2, '#f2c94c');
   });
 
   tex.refresh();
@@ -604,15 +735,120 @@ function buildLandmarkProps(scene: Phaser.Scene) {
   createCanvasSprite(scene, 'prop_food_counter', 96, 40, (px) => {
     px(1, 4, 46, 15, '#5c3a21');
     px(2, 5, 44, 13, '#d9cdb8');
-    // 顶部玻璃罩与暖黄灯
     px(2, 2, 44, 3, '#8ad0f0');
     px(10, 3, 6, 1, '#fff3b0');
     px(30, 3, 6, 1, '#fff3b0');
-    // 铁盘菜品（干锅红、青菜绿、鸡蛋黄、米饭白）
     px(4, 7, 8, 5, '#c94a3d');
     px(14, 7, 8, 5, '#5bb848');
     px(24, 7, 8, 5, '#f4b942');
     px(34, 7, 8, 5, '#ffffff');
+  });
+
+  // 路边银杏方形石材树池（48x32，垫在行道树下，告别树干硬插水泥砖！）
+  createCanvasSprite(scene, 'prop_tree_pit', 48, 32, (px) => {
+    px(2, 3, 20, 11, '#9c9689');
+    px(3, 4, 18, 9, '#b8b1a2');
+    px(4, 5, 16, 7, '#63472e');
+    px(6, 6, 3, 2, '#4f3722');
+    px(14, 8, 3, 2, '#78573a');
+    px(9, 9, 2, 1, '#588c40');
+  });
+
+  // 定制专属差异化建筑 1：教工餐厅 / 风味餐厅（砖红+深黑立面 + 太阳能屋顶 + 库迪蓝/肯德基红小店招）
+  createCanvasSprite(scene, 'custom_north_canteen', 224, 256, (_px, ctx) => {
+    // 地面阴影
+    ctx.fillStyle = 'rgba(20, 20, 28, 0.28)';
+    ctx.fillRect(14, 24, 204, 224);
+    // 屋顶浅灰主体 + 深灰女儿墙
+    ctx.fillStyle = '#4a4e57';
+    ctx.fillRect(8, 12, 204, 160);
+    ctx.fillStyle = '#c8c3b8';
+    ctx.fillRect(14, 18, 192, 148);
+    // 屋顶成排深蓝色太阳能光伏板（还原卫星图！）
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 3; c++) {
+        ctx.fillStyle = '#243d59';
+        ctx.fillRect(24 + c * 60, 28 + r * 32, 50, 22);
+        ctx.fillStyle = '#4270a3';
+        ctx.fillRect(26 + c * 60, 30 + r * 32, 46, 8);
+      }
+    }
+    // 正面立体外墙：砖红 + 深黑条带（真实沙河综合区配色！）
+    ctx.fillStyle = '#a84a40';
+    ctx.fillRect(8, 172, 204, 68);
+    ctx.fillStyle = '#2d3138';
+    ctx.fillRect(8, 172, 204, 8);
+    ctx.fillRect(8, 202, 204, 6);
+    // 二楼/一楼明亮落地玻璃窗
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = '#2b3a4a';
+      ctx.fillRect(20 + i * 48, 184, 36, 16);
+      ctx.fillStyle = '#8ad0f0';
+      ctx.fillRect(22 + i * 48, 186, 32, 12);
+    }
+    // 一楼入口与肯德基红 + 库迪咖啡橙红雨棚细节
+    ctx.fillStyle = '#c9382b';
+    ctx.fillRect(18, 212, 58, 8);
+    ctx.fillStyle = '#f2e8d5';
+    ctx.fillRect(22, 220, 50, 20);
+    ctx.fillStyle = '#e65c2e';
+    ctx.fillRect(144, 212, 58, 8);
+    ctx.fillStyle = '#7ec2e0';
+    ctx.fillRect(148, 220, 50, 20);
+    // 中央玻璃大门
+    ctx.fillStyle = '#364454';
+    ctx.fillRect(88, 212, 44, 28);
+    ctx.fillStyle = '#9ad8f5';
+    ctx.fillRect(92, 216, 16, 24);
+    ctx.fillRect(112, 216, 16, 24);
+  });
+
+  // 定制专属差异化建筑 2：网络空间安全学院楼（严格按卫星图 U 形半围合 + 中央挑出报告厅！）
+  createCanvasSprite(scene, 'custom_cyber_college', 480, 300, (_px, ctx) => {
+    // 地面阴影
+    ctx.fillStyle = 'rgba(20, 25, 35, 0.25)';
+    ctx.fillRect(18, 22, 452, 110);
+    ctx.fillRect(18, 120, 120, 150);
+    ctx.fillRect(348, 120, 122, 162);
+    // 北侧长横翼屋顶 + 墙面
+    ctx.fillStyle = '#4e5663';
+    ctx.fillRect(10, 12, 452, 86);
+    ctx.fillStyle = '#cfd4d9';
+    ctx.fillRect(16, 18, 440, 74);
+    ctx.fillStyle = '#9aa3ad';
+    ctx.fillRect(40, 32, 120, 22);
+    ctx.fillRect(280, 32, 120, 22);
+    // 北翼正面红砖+玻璃幕墙
+    ctx.fillStyle = '#9e473e';
+    ctx.fillRect(10, 98, 452, 26);
+    for (let x = 22; x < 440; x += 28) {
+      ctx.fillStyle = '#6db2d9';
+      ctx.fillRect(x, 102, 20, 18);
+    }
+    // 西翼与东翼形成 U 形半围合
+    ctx.fillStyle = '#cfd4d9';
+    ctx.fillRect(14, 124, 108, 108);
+    ctx.fillStyle = '#9e473e';
+    ctx.fillRect(10, 232, 116, 36);
+    ctx.fillStyle = '#6db2d9';
+    ctx.fillRect(22, 238, 92, 24);
+
+    ctx.fillStyle = '#cfd4d9';
+    ctx.fillRect(350, 124, 108, 124);
+    ctx.fillStyle = '#9e473e';
+    ctx.fillRect(346, 248, 116, 36);
+    ctx.fillStyle = '#6db2d9';
+    ctx.fillRect(358, 254, 92, 24);
+
+    // 标志性中央挑出玻璃报告厅块（还原卫星图 631811...jpg！）
+    ctx.fillStyle = '#5c7a99';
+    ctx.fillRect(148, 134, 160, 74);
+    ctx.fillStyle = '#87b8d9';
+    ctx.fillRect(156, 142, 144, 58);
+    ctx.fillStyle = '#3b4e63';
+    ctx.fillRect(148, 208, 160, 26);
+    ctx.fillStyle = '#a6dcf5';
+    ctx.fillRect(160, 212, 136, 18);
   });
 }
 

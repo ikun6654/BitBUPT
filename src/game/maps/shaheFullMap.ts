@@ -176,27 +176,41 @@ export function buildShaheFullMap(): ShaheFullMapData {
   fillGround(1, 0, 5, H - 1, T.ASPHALT_V);
   fillGround(0, 115, W - 1, 119, T.ASPHALT_H);
 
-  // 鸿雁路（东西主干道 y: 50..54 + 上下人行道 49 & 55）
-  fillGround(6, 49, 154, 49, T.SIDEWALK, false);
-  fillGround(6, 50, 154, 54, T.ASPHALT_H, false);
-  fillGround(6, 55, 154, 55, T.SIDEWALK, false);
+  // 鸿雁路（东西主干道：盲道人行道 + 立体路缘石 + 双车道沥青 + 暖黄虚线 + 井盖）
+  fillGround(6, 49, 154, 49, T.SIDEWALK_TACTILE_H, false);
+  fillGround(6, 50, 154, 50, T.CURB_N, false);
+  fillGround(6, 51, 154, 51, T.ASPHALT_PLAIN, false);
+  fillGround(6, 52, 154, 52, T.ASPHALT_H, false);
+  fillGround(6, 53, 154, 53, T.ASPHALT_PLAIN, false);
+  fillGround(6, 54, 154, 54, T.CURB_S, false);
+  fillGround(6, 55, 154, 55, T.SIDEWALK_TACTILE_H, false);
 
-  // 国脉西路（南北主干道 x: 52..55 + 两侧人行道 51 & 56）
-  fillGround(51, 16, 51, 114, T.SIDEWALK, false);
-  fillGround(52, 16, 55, 114, T.ASPHALT_V, false);
-  fillGround(56, 16, 56, 114, T.SIDEWALK, false);
+  // 国脉西路（南北主干道：盲道人行道 + 立体路缘石 + 暖黄虚线）
+  fillGround(51, 16, 51, 114, T.SIDEWALK_TACTILE_V, false);
+  fillGround(52, 16, 52, 114, T.CURB_W, false);
+  fillGround(53, 16, 53, 114, T.ASPHALT_V, false);
+  fillGround(54, 16, 54, 114, T.ASPHALT_PLAIN, false);
+  fillGround(55, 16, 55, 114, T.CURB_E, false);
+  fillGround(56, 16, 56, 114, T.SIDEWALK_TACTILE_V, false);
 
-  // 国脉路（中轴大道 x: 98..102 + 两侧人行道 97 & 103）
-  fillGround(97, 17, 97, 112, T.SIDEWALK, false);
-  fillGround(98, 17, 102, 112, T.ASPHALT_V, false);
-  fillGround(103, 17, 103, 112, T.SIDEWALK, false);
+  // 国脉路（中轴大道：宽敞盲道人行道 + 立体路缘石 + 双车道 + 中轴暖黄虚线）
+  fillGround(97, 17, 97, 112, T.SIDEWALK_TACTILE_V, false);
+  fillGround(98, 17, 98, 112, T.CURB_W, false);
+  fillGround(99, 17, 99, 112, T.ASPHALT_PLAIN, false);
+  fillGround(100, 17, 100, 112, T.ASPHALT_V, false);
+  fillGround(101, 17, 101, 112, T.ASPHALT_PLAIN, false);
+  fillGround(102, 17, 102, 112, T.CURB_E, false);
+  fillGround(103, 17, 103, 112, T.SIDEWALK_TACTILE_V, false);
 
   // 东侧南北路（x: 130..133）
-  fillGround(129, 22, 129, 114, T.SIDEWALK, false);
-  fillGround(130, 22, 133, 114, T.ASPHALT_V, false);
-  fillGround(134, 22, 134, 114, T.SIDEWALK, false);
+  fillGround(129, 22, 129, 114, T.SIDEWALK_TACTILE_V, false);
+  fillGround(130, 22, 130, 114, T.CURB_W, false);
+  fillGround(131, 22, 131, 114, T.ASPHALT_V, false);
+  fillGround(132, 22, 132, 114, T.ASPHALT_PLAIN, false);
+  fillGround(133, 22, 133, 114, T.CURB_E, false);
+  fillGround(134, 22, 134, 114, T.SIDEWALK_TACTILE_V, false);
 
-  // 十字路口纯沥青过渡 + 真实白色人行横道斑马线！
+  // 十字路口纯沥青过渡 + 真实白色人行横道斑马线 + 黄黑减速带 + 铸铁井盖
   fillGround(52, 50, 55, 54, T.ASPHALT_PLAIN, false);
   fillGround(98, 50, 102, 54, T.ASPHALT_PLAIN, false);
   fillGround(130, 50, 133, 54, T.ASPHALT_PLAIN, false);
@@ -205,6 +219,17 @@ export function buildShaheFullMap(): ShaheFullMapData {
   fillGround(98, 55, 102, 55, T.CROSSWALK_V, false);
   fillGround(97, 50, 97, 54, T.CROSSWALK_H, false);
   fillGround(103, 50, 103, 54, T.CROSSWALK_H, false);
+  // 路口前后黄黑橡胶减速带（极具高校校园道路真实感！）
+  fillGround(99, 46, 101, 46, T.SPEED_BUMP_V, false);
+  fillGround(99, 58, 101, 58, T.SPEED_BUMP_V, false);
+  fillGround(99, 106, 101, 106, T.SPEED_BUMP_V, false);
+  fillGround(93, 51, 93, 53, T.SPEED_BUMP_H, false);
+  fillGround(107, 51, 107, 53, T.SPEED_BUMP_H, false);
+  // 路面随机点缀铸铁井盖
+  for (const [mx, my] of [[72, 51], [116, 53], [36, 51], [99, 72], [101, 90], [54, 66], [132, 78]]) {
+    setGround(mx, my, T.ASPHALT_MANHOLE, false);
+  }
+
   // 国脉西路 × 鸿雁路 十字路口斑马线
   fillGround(52, 49, 55, 49, T.CROSSWALK_V, false);
   fillGround(52, 55, 55, 55, T.CROSSWALK_V, false);
@@ -214,9 +239,9 @@ export function buildShaheFullMap(): ShaheFullMapData {
   fillGround(130, 49, 133, 49, T.CROSSWALK_V, false);
   fillGround(130, 55, 133, 55, T.CROSSWALK_V, false);
 
-  // 甲子钟雕塑（国脉西路与鸿雁路交汇处标志性北邮雕塑！）
-  props.push({ texture: 'prop_jiazi_clock', x: 50, y: 48, originY: 0.82, collidable: true });
-  labels.push({ text: '甲子钟', x: 50, y: 46, size: 'sm', color: '#ffeaa7' });
+  // 甲子钟雕塑（精准还原至国脉路与鸿雁路交汇处西北角！）
+  props.push({ texture: 'prop_jiazi_clock', x: 96, y: 48, originY: 0.82, collidable: true });
+  labels.push({ text: '甲子钟', x: 96, y: 46, size: 'sm', color: '#ffeaa7' });
 
   // 四个校门开口
   fillGround(6, 50, 6, 54, T.PLAZA_TILE, false); // 西门
@@ -340,12 +365,12 @@ export function buildShaheFullMap(): ShaheFullMapData {
     }
   };
 
-  // 西北：风味餐厅（精细餐厅立面）
-  placeCustomBuilding('real_shahe_south_canteen', 77, 19, 84, 26, '#bf5f54', '风味餐厅');
+  // 西北：风味餐厅（专属红砖深黑+太阳能屋顶餐饮楼，不再误用南区“学生餐厅”牌子）
+  placeCustomBuilding('custom_north_canteen', 77, 19, 84, 26, '#a84a40', '风味餐厅');
   // 东北：综合办公楼（红砖深黑行政楼）
   placeCustomBuilding('real_shahe_admin', 87, 19, 95, 26, '#8c3b32', '综合办公楼');
-  // 西南：教工餐厅（带库迪咖啡/肯德基，按真实纵长比例放置）
-  placeCustomBuilding('real_shahe_south_canteen', 77, 33, 83, 44, '#bf5f54', '教工餐厅/库迪', -0.4, 1.0);
+  // 西南：教工餐厅/库迪/肯德基（专属综合区餐饮楼立面）
+  placeCustomBuilding('custom_north_canteen', 77, 33, 83, 44, '#a84a40', '教工餐厅/库迪', -0.4, 1.0);
   // 东南：学生活动中心
   placeCustomBuilding('real_shahe_activity_center', 85, 34, 95, 44, '#bf5f54', '学生活动中心');
 
@@ -380,10 +405,10 @@ export function buildShaheFullMap(): ShaheFullMapData {
   labels.push({ text: '沙河图书馆', x: 114, y: 24, size: 'lg', color: '#fff8dc' });
 
   // =========================================================================
-  // 7. 最东北区：网安学院 + 数媒学院 + 智能工程（全部升级为高精度现代学院像素楼！）
+  // 7. 最东北区：网安学院(真实U形半围合) + 数媒学院 + 智能工程
   // =========================================================================
   fillGround(136, 22, 154, 47, T.SIDEWALK, false);
-  placeCustomBuilding('real_shahe_college', 137, 23, 153, 32, '#5c7a99', '网络空间安全学院', -0.4, 1.0);
+  placeCustomBuilding('custom_cyber_college', 137, 23, 153, 33, '#9e473e', '网络空间安全学院', -0.4, 1.0);
   placeCustomBuilding('real_shahe_admin', 137, 36, 144, 45, '#7a5c54', '数媒学院', -0.4, 1.0);
   placeCustomBuilding('real_shahe_college', 146, 36, 153, 45, '#5c7a99', '智能工程学院', -0.4, 1.0);
 
@@ -541,26 +566,32 @@ export function buildShaheFullMap(): ShaheFullMapData {
   // =========================================================================
   // 14. 全校行道树（银杏树 + 常绿树）、路灯、长椅、快递点包裹
   // =========================================================================
-  // 鸿雁路两侧金色银杏大道
+  // 鸿雁路两侧金色银杏大道（每棵树根部垫上精致花岗岩树池！）
   for (let x = 14; x <= 148; x += 11) {
-    if (Math.abs(x - 53) < 4 || Math.abs(x - 100) < 5 || Math.abs(x - 131) < 4) continue;
+    if (Math.abs(x - 53) < 5 || Math.abs(x - 100) < 6 || Math.abs(x - 131) < 5) continue;
+    props.push({ texture: 'prop_tree_pit', x, y: 48, originY: 0.5, depthOffset: -50 });
     props.push({ texture: 'prop_ginkgo_tree', x, y: 48, originY: 0.8, collidable: false });
+    props.push({ texture: 'prop_tree_pit', x: x + 4, y: 56, originY: 0.5, depthOffset: -50 });
     props.push({ texture: 'prop_ginkgo_tree', x: x + 4, y: 56, originY: 0.8, collidable: false });
   }
-  // 国脉路两侧银杏树与路灯
+  // 国脉路两侧银杏树池与路灯（精准避开斑马线区域）
   for (let y = 24; y <= 104; y += 12) {
-    if (Math.abs(y - 52) < 5) continue;
+    if (Math.abs(y - 52) < 7) continue;
+    props.push({ texture: 'prop_tree_pit', x: 96, y, originY: 0.5, depthOffset: -50 });
     props.push({ texture: 'prop_ginkgo_tree', x: 96, y, originY: 0.8, collidable: false });
+    props.push({ texture: 'prop_tree_pit', x: 104, y, originY: 0.5, depthOffset: -50 });
     props.push({ texture: 'prop_ginkgo_tree', x: 104, y, originY: 0.8, collidable: false });
-    props.push({ texture: 'prop_lamp', x: 97, y: y + 4, originY: 0.8, isLamp: true });
-    props.push({ texture: 'prop_lamp', x: 103, y: y + 4, originY: 0.8, isLamp: true });
+    props.push({ texture: 'prop_lamp', x: 96, y: y + 4, originY: 0.8, isLamp: true });
+    props.push({ texture: 'prop_lamp', x: 104, y: y + 4, originY: 0.8, isLamp: true });
   }
-  // 鸿雁路 & 国脉西路路灯
+  // 鸿雁路 & 国脉西路路灯（避开路口斑马线）
   for (let x = 20; x <= 140; x += 20) {
-    props.push({ texture: 'prop_lamp', x, y: 49, originY: 0.8, isLamp: true });
+    if (Math.abs(x - 53) < 5 || Math.abs(x - 100) < 6 || Math.abs(x - 131) < 5) continue;
+    props.push({ texture: 'prop_lamp', x, y: 48, originY: 0.8, isLamp: true });
   }
   for (let y = 25; y <= 105; y += 20) {
-    props.push({ texture: 'prop_lamp', x: 51, y, originY: 0.8, isLamp: true });
+    if (Math.abs(y - 52) < 6) continue;
+    props.push({ texture: 'prop_lamp', x: 50, y, originY: 0.8, isLamp: true });
   }
 
   // 人工湖畔绿树与长椅
@@ -665,10 +696,10 @@ export function buildShaheFullMap(): ShaheFullMapData {
     },
     {
       id: 'jiazi_clock_inter',
-      x: 50,
+      x: 96,
       y: 48,
-      radius: 60,
-      prompt: '按 [E] 瞻仰北邮经典雕塑 · 甲子钟',
+      radius: 64,
+      prompt: '按 [E] 瞻仰国脉路×鸿雁路雕塑 · 甲子钟',
       type: 'jiazi_clock',
     },
     {

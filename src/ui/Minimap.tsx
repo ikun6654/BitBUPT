@@ -39,6 +39,15 @@ const COLOR_MAP: Record<number, string> = {
   [T.ROOF_GREEN]: '#5f9649',
   [T.CROSSWALK_H]: '#8c929c',
   [T.CROSSWALK_V]: '#8c929c',
+  [T.CURB_N]: '#595f69',
+  [T.CURB_S]: '#595f69',
+  [T.CURB_W]: '#595f69',
+  [T.CURB_E]: '#595f69',
+  [T.SIDEWALK_TACTILE_H]: '#cfc4ae',
+  [T.SIDEWALK_TACTILE_V]: '#cfc4ae',
+  [T.ASPHALT_MANHOLE]: '#494e57',
+  [T.SPEED_BUMP_H]: '#6e6a56',
+  [T.SPEED_BUMP_V]: '#6e6a56',
 };
 
 export const Minimap: React.FC = () => {
