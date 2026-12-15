@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# 本地参考用手机卫星截图（避免上传隐私与大体积原图）
+images/
